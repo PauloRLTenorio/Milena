@@ -1,0 +1,94 @@
+<div class="app" [class.editando]="editando()" (contextmenu)="$event.preventDefault()">
+  <header class="topo">
+    @if (aj.a().barra) {
+      <button class="frase" type="button" (click)="falarFrase()" aria-label="Falar as figuras escolhidas">
+        @for (it of frase(); track $index) {
+          <span class="mini" [attr.data-classe]="it.classe">
+            <img [src]="figura(it.id)" alt="" draggable="false" />
+            <b>{{ it.rotulo }}</b>
+          </span>
+        } @empty {
+          <span class="frase-vazia">As figuras tocadas aparecem aqui. Toque aqui para ouvir tudo.</span>
+        }
+      </button>
+      <button class="ctrl" type="button" (click)="apagarUltima()" aria-label="Apagar a última figura" [disabled]="!frase().length">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6H9L3 12l6 6h13zM13 9.5l5 5M18 9.5l-5 5" /></svg>
+      </button>
+      <button class="ctrl" type="button" (click)="limpar()" aria-label="Limpar tudo" [disabled]="!frase().length">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+    } @else {
+      <div class="espaco"></div>
+    }
+    <button
+      class="engrenagem"
+      type="button"
+      aria-label="Área da família: segure para abrir"
+      [class.segurando]="segurando()"
+      (pointerdown)="comecarSegurar($event)"
+      (pointerup)="pararSegurar()"
+      (pointerleave)="pararSegurar()"
+      (pointercancel)="pararSegurar()"
+    >
+      <svg viewBox="0 0 48 48" class="anel" aria-hidden="true"><circle cx="24" cy="24" r="21" /></svg>
+      <svg viewBox="0 0 24 24" class="icone" aria-hidden="true">
+        <path
+          d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.4-2.5a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.4z"
+        />
+      </svg>
+    </button>
+    @if (dica()) {
+      <div class="dica" role="status">Segure a engrenagem para abrir a área da família</div>
+    }
+  </header>
+
+  @if (editando()) {
+    <div class="aviso-edicao">
+      <span>Toque nas figuras para <b>esconder</b> ou <b>mostrar</b>. Os lugares não mudam.</span>
+      <button type="button" (click)="editando.set(false)">Concluir</button>
+    </div>
+  }
+
+  <main class="grade" [attr.data-prancha]="atual()">
+    @for (it of prancha().itens; track it.id) {
+      @if (editando() || !aj.escondidos().has(it.id)) {
+        <button
+          type="button"
+          class="fig"
+          [attr.data-classe]="it.classe"
+          [class.falando]="voz.falando() === it.id"
+          [class.oculto]="aj.escondidos().has(it.id)"
+          [attr.aria-label]="it.rotulo"
+          (click)="tocar(it)"
+        >
+          @if (aj.a().rotulos) {
+            <span class="rot">{{ it.rotulo }}</span>
+          }
+          <img [src]="figura(it.id)" alt="" draggable="false" />
+        </button>
+      } @else {
+        <div class="vazio" aria-hidden="true"></div>
+      }
+    }
+  </main>
+
+  <nav class="abas" aria-label="Pranchas">
+    @for (p of pranchas; track p.id) {
+      <button
+        type="button"
+        class="aba"
+        [attr.data-prancha]="p.id"
+        [class.ativa]="p.id === atual()"
+        [attr.aria-current]="p.id === atual() ? 'page' : null"
+        (click)="irPara(p.id)"
+      >
+        <img [src]="figura(p.icone)" alt="" draggable="false" />
+        <span>{{ p.nome }}</span>
+      </button>
+    }
+  </nav>
+</div>
+
+@if (familia()) {
+  <app-familia (fechar)="fecharFamilia()" (editar)="editarFiguras()" />
+}

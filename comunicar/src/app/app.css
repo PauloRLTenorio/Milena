@@ -1,0 +1,286 @@
+:host {
+  display: block;
+  height: 100dvh;
+}
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: var(--topo) 1fr var(--abas);
+  background: var(--fundo);
+  --topo: clamp(76px, 12vh, 112px);
+  --abas: clamp(84px, 13vh, 120px);
+  --gap: clamp(8px, 1.4vmin, 14px);
+}
+
+.app.editando {
+  grid-template-rows: var(--topo) auto 1fr var(--abas);
+}
+
+/* ---------- topo: barra de figuras + engrenagem ---------- */
+.topo {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  padding: var(--gap) var(--gap) 0;
+}
+.frase {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 3px solid #d6d0c4;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+  text-align: left;
+}
+.frase-vazia {
+  color: #8a8478;
+  font-size: clamp(14px, 1.9vh, 18px);
+  padding-left: 6px;
+}
+.mini {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 0.86;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--c);
+  border-radius: 10px;
+  background: #fff;
+  padding: 2px;
+}
+.mini img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+.mini b {
+  font-size: clamp(11px, 1.5vh, 15px);
+  line-height: 1.1;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctrl,
+.engrenagem {
+  flex: 0 0 auto;
+  width: calc(var(--topo) - var(--gap));
+  border-radius: 18px;
+  border: 3px solid #d6d0c4;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.ctrl svg {
+  width: 52%;
+  fill: none;
+  stroke: #4a463f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ctrl:disabled {
+  opacity: 0.35;
+}
+.espaco {
+  flex: 1;
+}
+
+/* engrenagem discreta: só adulto sabe que é para segurar */
+.engrenagem {
+  position: relative;
+  width: calc((var(--topo) - var(--gap)) * 0.8);
+  border-color: transparent;
+  background: transparent;
+}
+.engrenagem .icone {
+  width: 46%;
+  fill: #b9b2a5;
+}
+.engrenagem .anel {
+  position: absolute;
+  inset: 8%;
+  transform: rotate(-90deg);
+}
+.engrenagem .anel circle {
+  fill: none;
+  stroke: #6b5bd6;
+  stroke-width: 4;
+  stroke-dasharray: 132;
+  stroke-dashoffset: 132;
+}
+.engrenagem.segurando .anel circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.5s linear;
+}
+.dica {
+  position: absolute;
+  right: var(--gap);
+  top: calc(var(--topo) + 2px);
+  z-index: 5;
+  background: #2e2b26;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* ---------- aviso do modo esconder ---------- */
+.aviso-edicao {
+  margin: var(--gap) var(--gap) 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff4c2;
+  border: 2px solid #e6c84a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 17px;
+}
+.aviso-edicao button {
+  font-size: 17px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 0;
+  background: #2e7d4f;
+  color: #fff;
+}
+
+/* ---------- grade 4 x 3: posições fixas (planejamento motor) ---------- */
+.grade {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--gap);
+  padding: var(--gap);
+}
+.fig,
+.vazio {
+  min-width: 0;
+  min-height: 0;
+}
+.fig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 6px 8px;
+  border: clamp(5px, 0.8vmin, 8px) solid var(--c);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(60, 50, 30, 0.16);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.fig:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 1px 0 rgba(60, 50, 30, 0.16);
+}
+/* palavra em cima: o dedo não cobre */
+.rot {
+  flex: 0 0 auto;
+  font-size: clamp(17px, 3.1vmin, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #23201b;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fig img {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.fig.falando {
+  background: var(--t);
+  box-shadow: 0 0 0 6px var(--c), 0 4px 0 rgba(60, 50, 30, 0.16);
+}
+.fig.oculto {
+  opacity: 0.28;
+  border-style: dashed;
+}
+.vazio {
+  border-radius: 20px;
+}
+
+/* ---------- abas das pranchas ---------- */
+.abas {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: calc(var(--gap) * 0.7);
+  padding: 0 var(--gap) var(--gap);
+}
+.aba {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 16px;
+  border: 3px solid var(--aba);
+  border-top-width: 10px;
+  background: #fff;
+}
+.aba img {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+.aba span {
+  font-size: clamp(13px, 2vmin, 19px);
+  font-weight: 700;
+  color: #3b372f;
+  white-space: nowrap;
+}
+.aba.ativa {
+  background: var(--aba);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.aba.ativa span {
+  color: #fff;
+}
+.aba.ativa img {
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* telas em pé: abas em duas linhas de 4 */
+@media (max-aspect-ratio: 4/5) {
+  .app {
+    --abas: clamp(150px, 19vh, 210px);
+  }
+  .abas {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig {
+    transition: none;
+  }
+}

@@ -1,0 +1,181 @@
+<div class="painel" role="dialog" aria-modal="true" aria-labelledby="titulo-familia">
+  <header class="cab">
+    <h1 id="titulo-familia">Área da família</h1>
+    <button type="button" class="voltar" (click)="fechar.emit()">Voltar para as figuras</button>
+  </header>
+
+  <nav class="secoes">
+    @for (s of secoes; track s.id) {
+      <button type="button" [class.ativa]="secao() === s.id" (click)="secao.set(s.id)">{{ s.nome }}</button>
+    }
+  </nav>
+
+  <div class="conteudo">
+    @switch (secao()) {
+      @case ('ajustes') {
+        <section>
+          <h2>Voz</h2>
+          <p class="nota">As vozes gravadas funcionam sem internet e soam sempre iguais. Toque para ouvir e escolher.</p>
+          <div class="opcoes">
+            @for (v of vozes; track v.id) {
+              <button type="button" class="opcao" [class.marcada]="aj.a().voz === v.id" (click)="falarAmostra(v.id)">
+                <b>{{ v.nome }}</b><span>{{ v.nota }}</span>
+              </button>
+            }
+          </div>
+
+          <h2>Se ela tocar de novo enquanto a voz fala</h2>
+          <div class="opcoes duas">
+            <button type="button" class="opcao" [class.marcada]="aj.a().modo === 'esperar'" (click)="aj.mudar({ modo: 'esperar' })">
+              <b>Esperar terminar</b><span>O novo toque é ignorado até a palavra acabar. É assim no TD Snap. Recomendado.</span>
+            </button>
+            <button type="button" class="opcao" [class.marcada]="aj.a().modo === 'interromper'" (click)="aj.mudar({ modo: 'interromper' })">
+              <b>Interromper</b><span>Corta a palavra e fala a nova na hora.</span>
+            </button>
+          </div>
+
+          <h2>Proteção contra toque duplo</h2>
+          <p class="nota">Ignora um segundo toque muito rápido, comum quando a mão bate duas vezes sem querer.</p>
+          <div class="opcoes quatro">
+            @for (p of protecoes; track p.ms) {
+              <button type="button" class="opcao curta" [class.marcada]="aj.a().protecao === p.ms" (click)="aj.mudar({ protecao: p.ms })">
+                <b>{{ p.nome }}</b>
+              </button>
+            }
+          </div>
+
+          <h2>Tela</h2>
+          <div class="opcoes duas">
+            <button type="button" class="opcao" [class.marcada]="aj.a().barra" (click)="aj.mudar({ barra: !aj.a().barra })">
+              <b>Barra de figuras no topo: {{ aj.a().barra ? 'ligada' : 'desligada' }}</b>
+              <span>Mostra as figuras que ela tocou, para quem está perto ver. Tocar na barra fala tudo de novo.</span>
+            </button>
+            <button type="button" class="opcao" [class.marcada]="aj.a().rotulos" (click)="aj.mudar({ rotulos: !aj.a().rotulos })">
+              <b>Palavra escrita: {{ aj.a().rotulos ? 'ligada' : 'desligada' }}</b>
+              <span>A palavra em cima da figura ajuda quem está com ela e é contato com a escrita.</span>
+            </button>
+          </div>
+
+          <h2>Esconder figuras</h2>
+          <p class="nota">
+            No começo, menos figuras pode ajudar. Escondidas, elas deixam o lugar vazio e
+            <b>nenhuma figura muda de posição</b>, assim a mão dela aprende o caminho. Combine com a fono quais mostrar.
+            Agora há {{ aj.a().escondidos.length }} escondida(s).
+          </p>
+          <div class="linha">
+            <button type="button" class="acao" (click)="editar.emit()">Escolher figuras visíveis</button>
+            <button type="button" class="acao secundaria" (click)="restaurar()">Voltar ao padrão</button>
+          </div>
+        </section>
+      }
+
+      @case ('usar') {
+        <section class="texto">
+          <h2>Como usar com ela no dia a dia</h2>
+          <ol class="passos">
+            <li><b>Use você primeiro (modelar).</b> Enquanto fala com ela, toque nas figuras: "Vamos <u>comer</u>?" tocando em <i>comer</i>. Ela aprende vendo, como aprendeu a ouvir. Não precisa pedir que ela repita.</li>
+            <li><b>Deixe sempre perto e ligado:</b> na mesa, no sofá, no carro, na escola. A comunicação acontece o dia todo, não só na hora da terapia.</li>
+            <li><b>Toda tentativa vale.</b> Se ela tocar em <i>parque</i>, responda como se ela tivesse falado: "Parque! Você quer ir ao parque?". Mesmo que pareça brincadeira.</li>
+            <li><b>Espere.</b> Depois de perguntar, conte até 10 em silêncio. Ela precisa de tempo para planejar o movimento.</li>
+            <li><b>Tocar muitas vezes é normal.</b> É ela explorando o que cada figura faz. Isso faz parte de aprender.</li>
+            <li><b>Pouco teste, muita conversa.</b> Evite "cadê o feliz?" o tempo todo. Prefira usar em situações de verdade.</li>
+            <li><b>Fale junto.</b> A comunicação por figuras não atrapalha a fala: os estudos mostram que ajuda. Diga a palavra sempre que ela tocar.</li>
+            <li><b>As figuras não mudam de lugar.</b> Assim ela decora o caminho com a mão, como a gente faz com o teclado.</li>
+          </ol>
+
+          <h2>As cores</h2>
+          <p>As bordas seguem as mesmas cores das pranchas PODD:</p>
+          <ul class="cores">
+            <li><i data-classe="pessoa"></i> pessoas</li>
+            <li><i data-classe="acao"></i> ações (verbos)</li>
+            <li><i data-classe="descreve"></i> como está, sentimentos</li>
+            <li><i data-classe="coisa"></i> coisas</li>
+            <li><i data-classe="lugar"></i> lugares</li>
+            <li><i data-classe="social"></i> palavras sociais</li>
+            <li><i data-classe="nao"></i> não, parar</li>
+          </ul>
+
+          <h2>Para mostrar algo que está acontecendo</h2>
+          <p>Se ela tocar em <i>dor</i>, pergunte e mostre: "Dor? Onde?" e vá para a prancha <b>Cuidar</b> (barriga, cabeça, ouvido, machucou).
+            Se tocar em <i>triste</i> ou <i>brava</i>, nomeie o sentimento: "Você está brava. Eu entendi."</p>
+        </section>
+      }
+
+      @case ('fala') {
+        <section class="texto">
+          <h2>Apoio à fala em casa</h2>
+          <p class="alerta">Isto é um lembrete do que a fono trabalha, não substitui a terapia. Peça para ela mostrar ao vivo como fazer cada pista, para fazer igual em casa e na terapia.</p>
+
+          <h3>Jeito de praticar</h3>
+          <ul>
+            <li><b>Pouco tempo, muitas vezes:</b> 3 a 5 minutos, várias vezes ao dia, em momentos alegres.</li>
+            <li><b>De frente, na altura dos olhos dela.</b> Fale devagar e exagere um pouco o movimento da boca. Um espelho ajuda.</li>
+            <li><b>Poucas palavras, repetidas muitas vezes:</b> palavras que ela quer de verdade (comida, pessoas, brincadeiras).</li>
+            <li><b>Ritmo e música:</b> cantar e bater palmas nas sílabas ajuda a fala sair.</li>
+            <li><b>Comemore a tentativa</b> e devolva a palavra certa sem cobrar: ela diz "nana", você diz "Isso, banana! Quer banana?".</li>
+            <li><b>Sem pressão:</b> se ela cansar ou se irritar, pare e volte a brincar.</li>
+          </ul>
+
+          <h3>Quando ela fala só o final ("nana" por banana)</h3>
+          <p>Comece pelo que ela já consegue e vá juntando o começo:</p>
+          <div class="cadeia">
+            <span>na</span><b>→</b><span>na‑na</span><b>→</b><span>ba‑na‑na</span>
+          </div>
+          <p>Bata palmas ou toque na mesa a cada sílaba, devagar. Estique e exagere o começo ("bbba‑na‑na"), mostrando os lábios se fecharem.
+            O mesmo vale para outras: "ão" → "le‑ão".</p>
+
+          <h3>Como a boca fica em cada som</h3>
+          <p class="nota">Pistas de toque: sempre leves, com as mãos limpas, e só se ela aceitar. Se ela afastar a mão, respeite.</p>
+          <div class="sons">
+            @for (g of grupos; track g.sons) {
+              <article class="som">
+                <app-boca [forma]="g.forma" />
+                <div>
+                  <h4>{{ g.sons }}</h4>
+                  <p>{{ g.como }}</p>
+                  <p><b>Palavras:</b> {{ g.palavras }}</p>
+                  <p><b>Pista:</b> {{ g.pista }}</p>
+                </div>
+              </article>
+            }
+          </div>
+
+          <h3>Apoio no rosto (como a fono faz)</h3>
+          <ul>
+            <li><b>Queixo:</b> um dedo leve embaixo do queixo dá firmeza para a boca abrir e fechar no "pa‑pa", "ma‑ma".</li>
+            <li><b>Lábios:</b> toque de leve nos dois lábios juntos antes de P, B, M.</li>
+            <li><b>Bochechas:</b> dedos nas bochechas levando para frente no "u" e no "o".</li>
+            <li><b>Cantos da boca:</b> puxar de leve para os lados no "i".</li>
+          </ul>
+        </section>
+      }
+
+      @case ('instalar') {
+        <section class="texto">
+          <h2>Deixar como aplicativo no tablet (Android)</h2>
+          <ol class="passos">
+            <li>No tablet, abra o <b>Chrome</b> neste endereço (com internet, só desta vez).</li>
+            <li>Toque nos <b>três pontinhos ⋮</b> (canto de cima) e depois em <b>Instalar app</b> (ou "Adicionar à tela inicial", depois "Instalar").</li>
+            <li>O ícone <b>Comunicar</b> aparece na tela inicial. Ele abre em tela cheia, sem barra de endereço, e <b>funciona sem internet</b>.</li>
+            <li>Abra o app uma vez com internet e espere uns segundos para ele guardar todas as figuras e vozes.</li>
+          </ol>
+          <h3>Para ela não sair do app</h3>
+          <p>Nos tablets Samsung: <b>Configurações → Segurança e privacidade → Mais configurações de segurança → Fixar app</b>. Depois, abra o Comunicar, toque no botão de apps recentes, toque no ícone do Comunicar e em <b>Fixar este app</b>.</p>
+          <p>Se o tablet já tem um modo quiosque, o app instalado aparece como um aplicativo próprio e pode ser liberado lá, sem liberar o Chrome.</p>
+          <h3>Atualizações</h3>
+          <p>Quando houver mudanças, o app se atualiza sozinho na próxima vez que abrir com internet.</p>
+        </section>
+      }
+
+      @case ('sobre') {
+        <section class="texto">
+          <h2>Sobre</h2>
+          <p>Prancha de comunicação com figuras e voz, feita em casa, com carinho.</p>
+          <p><b>Figuras:</b> pictogramas de Sergio Palao. Origem: ARASAAC (arasaac.org). Licença: CC BY‑NC‑SA. Propriedade: Governo de Aragão (Espanha). As mesmas figuras usadas em muitas pranchas PODD no Brasil.</p>
+          <p><b>Vozes:</b> gravadas com vozes neurais em português do Brasil e guardadas no aparelho.</p>
+          <p><b>Privacidade:</b> o app não coleta nada. Os ajustes ficam só neste tablet.</p>
+        </section>
+      }
+    }
+  </div>
+</div>

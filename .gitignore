@@ -1,0 +1,9 @@
+node_modules/
+site/comunicar/
+_servir/
+ferramentas/cache-arasaac/
+ferramentas/tts-venv/
+ferramentas/folha-*.png
+ferramentas/cand*.png
+ferramentas/conf-*.png
+.angular/

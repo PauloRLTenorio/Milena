@@ -1,0 +1,737 @@
+{
+  "_comentario": "Fonte única do vocabulário. 'busca' = palavra usada no ARASAAC; 'arasaac' = número da figura escolhida (fixa a escolha). Cores por classe de palavra (chave de Fitzgerald, como nas pranchas PODD): pessoa=amarelo, acao=verde, descreve=azul, coisa=laranja, social=rosa, nao=vermelho, lugar=marrom.",
+  "pranchas": [
+    {
+      "id": "inicio",
+      "nome": "Início",
+      "icone": "quero",
+      "itens": [
+        {
+          "id": "sim",
+          "rotulo": "sim",
+          "classe": "social",
+          "busca": "sim",
+          "arasaac": 5584
+        },
+        {
+          "id": "nao",
+          "rotulo": "não",
+          "classe": "nao",
+          "busca": "não",
+          "arasaac": 5525
+        },
+        {
+          "id": "quero",
+          "rotulo": "quero",
+          "classe": "acao",
+          "busca": "querer",
+          "arasaac": 5441
+        },
+        {
+          "id": "ajuda",
+          "rotulo": "ajuda",
+          "classe": "acao",
+          "busca": "ajudar",
+          "arasaac": 4570
+        },
+        {
+          "id": "mais",
+          "rotulo": "mais",
+          "classe": "descreve",
+          "busca": "mais",
+          "arasaac": 3220
+        },
+        {
+          "id": "acabou",
+          "rotulo": "acabou",
+          "classe": "social",
+          "busca": "acabou",
+          "arasaac": 28429
+        },
+        {
+          "id": "parar",
+          "rotulo": "pare",
+          "classe": "nao",
+          "busca": "parar",
+          "arasaac": 7195
+        },
+        {
+          "id": "de-novo",
+          "rotulo": "de novo",
+          "classe": "social",
+          "busca": "outra vez",
+          "arasaac": 37162
+        },
+        {
+          "id": "gosto",
+          "rotulo": "gosto",
+          "classe": "acao",
+          "busca": "gostar",
+          "arasaac": 2418
+        },
+        {
+          "id": "nao-gosto",
+          "rotulo": "não gosto",
+          "classe": "nao",
+          "busca": "não gostar",
+          "arasaac": 6155
+        },
+        {
+          "id": "banheiro",
+          "rotulo": "banheiro",
+          "classe": "lugar",
+          "busca": "casa de banho",
+          "arasaac": 2430
+        },
+        {
+          "id": "dor",
+          "rotulo": "dor",
+          "classe": "descreve",
+          "busca": "dor",
+          "arasaac": 2367
+        }
+      ]
+    },
+    {
+      "id": "sentir",
+      "nome": "Sentir",
+      "icone": "feliz",
+      "itens": [
+        {
+          "id": "feliz",
+          "rotulo": "feliz",
+          "classe": "descreve",
+          "busca": "feliz",
+          "arasaac": 9907
+        },
+        {
+          "id": "triste",
+          "rotulo": "triste",
+          "classe": "descreve",
+          "busca": "triste",
+          "arasaac": 2606
+        },
+        {
+          "id": "brava",
+          "rotulo": "brava",
+          "classe": "descreve",
+          "busca": "zangado",
+          "arasaac": 2374
+        },
+        {
+          "id": "medo",
+          "rotulo": "com medo",
+          "classe": "descreve",
+          "busca": "medo",
+          "arasaac": 2261
+        },
+        {
+          "id": "cansada",
+          "rotulo": "cansada",
+          "classe": "descreve",
+          "busca": "cansado",
+          "arasaac": 2314
+        },
+        {
+          "id": "sono",
+          "rotulo": "com sono",
+          "classe": "descreve",
+          "busca": "sono",
+          "arasaac": 34463
+        },
+        {
+          "id": "doente",
+          "rotulo": "doente",
+          "classe": "descreve",
+          "busca": "doente",
+          "arasaac": 3308
+        },
+        {
+          "id": "calma",
+          "rotulo": "calma",
+          "classe": "descreve",
+          "busca": "calmo",
+          "arasaac": 31310
+        },
+        {
+          "id": "calor",
+          "rotulo": "calor",
+          "classe": "descreve",
+          "busca": "calor",
+          "arasaac": 35561
+        },
+        {
+          "id": "frio",
+          "rotulo": "frio",
+          "classe": "descreve",
+          "busca": "frio",
+          "arasaac": 35557
+        },
+        {
+          "id": "abraco",
+          "rotulo": "abraço",
+          "classe": "social",
+          "busca": "abraçar",
+          "arasaac": 6023
+        },
+        {
+          "id": "te-amo",
+          "rotulo": "te amo",
+          "classe": "social",
+          "busca": "amar",
+          "arasaac": 6600
+        }
+      ]
+    },
+    {
+      "id": "comer",
+      "nome": "Comer",
+      "icone": "comer",
+      "itens": [
+        {
+          "id": "fome",
+          "rotulo": "fome",
+          "classe": "descreve",
+          "busca": "fome",
+          "arasaac": 35559
+        },
+        {
+          "id": "sede",
+          "rotulo": "sede",
+          "classe": "descreve",
+          "busca": "sede",
+          "arasaac": 7273
+        },
+        {
+          "id": "comer",
+          "rotulo": "comer",
+          "classe": "acao",
+          "busca": "comer",
+          "arasaac": 2349
+        },
+        {
+          "id": "beber",
+          "rotulo": "beber",
+          "classe": "acao",
+          "busca": "beber",
+          "arasaac": 2276
+        },
+        {
+          "id": "agua",
+          "rotulo": "água",
+          "classe": "coisa",
+          "busca": "água",
+          "arasaac": 2248
+        },
+        {
+          "id": "suco",
+          "rotulo": "suco",
+          "classe": "coisa",
+          "busca": "sumo",
+          "arasaac": 11461
+        },
+        {
+          "id": "leite",
+          "rotulo": "leite",
+          "classe": "coisa",
+          "busca": "leite",
+          "arasaac": 2445
+        },
+        {
+          "id": "iogurte",
+          "rotulo": "iogurte",
+          "classe": "coisa",
+          "busca": "iogurte",
+          "arasaac": 2618
+        },
+        {
+          "id": "banana",
+          "rotulo": "banana",
+          "classe": "coisa",
+          "busca": "banana",
+          "arasaac": 2530
+        },
+        {
+          "id": "maca",
+          "rotulo": "maçã",
+          "classe": "coisa",
+          "busca": "maçã",
+          "arasaac": 2462
+        },
+        {
+          "id": "biscoito",
+          "rotulo": "biscoito",
+          "classe": "coisa",
+          "busca": "bolacha",
+          "arasaac": 8312
+        },
+        {
+          "id": "pao",
+          "rotulo": "pão",
+          "classe": "coisa",
+          "busca": "pão",
+          "arasaac": 2494
+        }
+      ]
+    },
+    {
+      "id": "pessoas",
+      "nome": "Pessoas",
+      "icone": "eu",
+      "itens": [
+        {
+          "id": "eu",
+          "rotulo": "eu",
+          "classe": "pessoa",
+          "busca": "eu",
+          "arasaac": 7309
+        },
+        {
+          "id": "voce",
+          "rotulo": "você",
+          "classe": "pessoa",
+          "busca": "tu",
+          "arasaac": 2608
+        },
+        {
+          "id": "mamae",
+          "rotulo": "mamãe",
+          "classe": "pessoa",
+          "busca": "mãe",
+          "arasaac": 2458
+        },
+        {
+          "id": "papai",
+          "rotulo": "papai",
+          "classe": "pessoa",
+          "busca": "pai",
+          "arasaac": 2497
+        },
+        {
+          "id": "vovo-f",
+          "rotulo": "vovó",
+          "classe": "pessoa",
+          "busca": "avó",
+          "arasaac": 23709
+        },
+        {
+          "id": "vovo-m",
+          "rotulo": "vovô",
+          "classe": "pessoa",
+          "busca": "avô",
+          "arasaac": 23717
+        },
+        {
+          "id": "tia",
+          "rotulo": "tia",
+          "classe": "pessoa",
+          "busca": "tia",
+          "arasaac": 30271
+        },
+        {
+          "id": "tio",
+          "rotulo": "tio",
+          "classe": "pessoa",
+          "busca": "tio",
+          "arasaac": 30255
+        },
+        {
+          "id": "professora",
+          "rotulo": "professora",
+          "classe": "pessoa",
+          "busca": "professora",
+          "arasaac": 2456
+        },
+        {
+          "id": "fono",
+          "rotulo": "fono",
+          "classe": "pessoa",
+          "busca": "terapeuta",
+          "arasaac": 32911
+        },
+        {
+          "id": "amiga",
+          "rotulo": "amiga",
+          "classe": "pessoa",
+          "busca": "amiga",
+          "arasaac": 8486
+        },
+        {
+          "id": "medico",
+          "rotulo": "médico",
+          "classe": "pessoa",
+          "busca": "médico",
+          "arasaac": 2467
+        }
+      ]
+    },
+    {
+      "id": "brincar",
+      "nome": "Brincar",
+      "icone": "brincar",
+      "itens": [
+        {
+          "id": "brincar",
+          "rotulo": "brincar",
+          "classe": "acao",
+          "busca": "brincar",
+          "arasaac": 2439
+        },
+        {
+          "id": "musica",
+          "rotulo": "música",
+          "classe": "coisa",
+          "busca": "música",
+          "arasaac": 37486
+        },
+        {
+          "id": "tv",
+          "rotulo": "televisão",
+          "classe": "coisa",
+          "busca": "televisão",
+          "arasaac": 25498
+        },
+        {
+          "id": "passear",
+          "rotulo": "passear",
+          "classe": "acao",
+          "busca": "passear",
+          "arasaac": 8649
+        },
+        {
+          "id": "bola",
+          "rotulo": "bola",
+          "classe": "coisa",
+          "busca": "bola",
+          "arasaac": 2269
+        },
+        {
+          "id": "boneca",
+          "rotulo": "boneca",
+          "classe": "coisa",
+          "busca": "boneca",
+          "arasaac": 2482
+        },
+        {
+          "id": "parque",
+          "rotulo": "parque",
+          "classe": "lugar",
+          "busca": "parque infantil",
+          "arasaac": 2859
+        },
+        {
+          "id": "balanco",
+          "rotulo": "balanço",
+          "classe": "coisa",
+          "busca": "baloiço",
+          "arasaac": 4608
+        },
+        {
+          "id": "pintar",
+          "rotulo": "pintar",
+          "classe": "acao",
+          "busca": "pintar",
+          "arasaac": 2348
+        },
+        {
+          "id": "livro",
+          "rotulo": "livro",
+          "classe": "coisa",
+          "busca": "livro",
+          "arasaac": 2450
+        },
+        {
+          "id": "dancar",
+          "rotulo": "dançar",
+          "classe": "acao",
+          "busca": "dançar",
+          "arasaac": 2652
+        },
+        {
+          "id": "bolhas",
+          "rotulo": "bolhas de sabão",
+          "classe": "coisa",
+          "busca": "bolas de sabão",
+          "arasaac": 6945
+        }
+      ]
+    },
+    {
+      "id": "cuidar",
+      "nome": "Cuidar",
+      "icone": "banho",
+      "itens": [
+        {
+          "id": "banho",
+          "rotulo": "banho",
+          "classe": "acao",
+          "busca": "tomar banho",
+          "arasaac": 2271
+        },
+        {
+          "id": "dentes",
+          "rotulo": "escovar dentes",
+          "classe": "acao",
+          "busca": "lavar os dentes",
+          "arasaac": 6971
+        },
+        {
+          "id": "dormir",
+          "rotulo": "dormir",
+          "classe": "acao",
+          "busca": "dormir",
+          "arasaac": 2369
+        },
+        {
+          "id": "roupa",
+          "rotulo": "trocar roupa",
+          "classe": "acao",
+          "busca": "vestir",
+          "arasaac": 2781
+        },
+        {
+          "id": "dor-barriga",
+          "rotulo": "dor de barriga",
+          "classe": "descreve",
+          "busca": "dor de barriga",
+          "arasaac": 28766
+        },
+        {
+          "id": "dor-cabeca",
+          "rotulo": "dor de cabeça",
+          "classe": "descreve",
+          "busca": "dor de cabeça",
+          "arasaac": 28651
+        },
+        {
+          "id": "dor-ouvido",
+          "rotulo": "dor de ouvido",
+          "classe": "descreve",
+          "busca": "dor de ouvidos",
+          "arasaac": 28777
+        },
+        {
+          "id": "machucou",
+          "rotulo": "machucou",
+          "classe": "descreve",
+          "busca": "ferida",
+          "arasaac": 5484
+        },
+        {
+          "id": "remedio",
+          "rotulo": "remédio",
+          "classe": "coisa",
+          "busca": "medicamento",
+          "arasaac": 8359
+        },
+        {
+          "id": "pentear",
+          "rotulo": "pentear",
+          "classe": "social",
+          "busca": "pentear",
+          "arasaac": 2512,
+          "alternativas": [
+            22029,
+            26947
+          ]
+        },
+        {
+          "id": "maos",
+          "rotulo": "lavar as mãos",
+          "classe": "acao",
+          "busca": "lavar as mãos",
+          "arasaac": 8975
+        },
+        {
+          "id": "sapato",
+          "rotulo": "sapato",
+          "classe": "coisa",
+          "busca": "sapatos",
+          "arasaac": 2622
+        }
+      ]
+    },
+    {
+      "id": "fazer",
+      "nome": "Fazer",
+      "icone": "ir",
+      "itens": [
+        {
+          "id": "ir",
+          "rotulo": "ir",
+          "classe": "acao",
+          "busca": "ir",
+          "arasaac": 2432
+        },
+        {
+          "id": "ver",
+          "rotulo": "ver",
+          "classe": "acao",
+          "busca": "ver",
+          "arasaac": 2474
+        },
+        {
+          "id": "abrir",
+          "rotulo": "abrir",
+          "classe": "acao",
+          "busca": "abrir",
+          "arasaac": 2637
+        },
+        {
+          "id": "fechar",
+          "rotulo": "fechar",
+          "classe": "acao",
+          "busca": "fechar",
+          "arasaac": 2697
+        },
+        {
+          "id": "pegar",
+          "rotulo": "pegar",
+          "classe": "acao",
+          "busca": "apanhar",
+          "arasaac": 4606
+        },
+        {
+          "id": "dar",
+          "rotulo": "dar",
+          "classe": "acao",
+          "busca": "dar",
+          "arasaac": 17038
+        },
+        {
+          "id": "colocar",
+          "rotulo": "colocar",
+          "classe": "acao",
+          "busca": "pôr",
+          "arasaac": 6989
+        },
+        {
+          "id": "fazer",
+          "rotulo": "fazer",
+          "classe": "acao",
+          "busca": "fazer",
+          "arasaac": 11749
+        },
+        {
+          "id": "esperar",
+          "rotulo": "esperar",
+          "classe": "acao",
+          "busca": "esperar",
+          "arasaac": 8109
+        },
+        {
+          "id": "sentar",
+          "rotulo": "sentar",
+          "classe": "acao",
+          "busca": "sentar",
+          "arasaac": 2801
+        },
+        {
+          "id": "ligar",
+          "rotulo": "ligar",
+          "classe": "acao",
+          "busca": "ligar",
+          "arasaac": 7035
+        },
+        {
+          "id": "desligar",
+          "rotulo": "desligar",
+          "classe": "acao",
+          "busca": "desligar",
+          "arasaac": 8027
+        }
+      ]
+    },
+    {
+      "id": "lugares",
+      "nome": "Lugares",
+      "icone": "casa",
+      "itens": [
+        {
+          "id": "casa",
+          "rotulo": "casa",
+          "classe": "lugar",
+          "busca": "casa",
+          "arasaac": 2317
+        },
+        {
+          "id": "escola",
+          "rotulo": "escola",
+          "classe": "lugar",
+          "busca": "escola",
+          "arasaac": 3082
+        },
+        {
+          "id": "carro",
+          "rotulo": "carro",
+          "classe": "lugar",
+          "busca": "carro",
+          "arasaac": 2339
+        },
+        {
+          "id": "rua",
+          "rotulo": "rua",
+          "classe": "lugar",
+          "busca": "rua",
+          "arasaac": 2299
+        },
+        {
+          "id": "quarto",
+          "rotulo": "quarto",
+          "classe": "lugar",
+          "busca": "quarto",
+          "arasaac": 5988
+        },
+        {
+          "id": "cozinha",
+          "rotulo": "cozinha",
+          "classe": "lugar",
+          "busca": "cozinha",
+          "arasaac": 10753
+        },
+        {
+          "id": "sala",
+          "rotulo": "sala",
+          "classe": "lugar",
+          "busca": "sala de estar",
+          "arasaac": 2571
+        },
+        {
+          "id": "igreja",
+          "rotulo": "igreja",
+          "classe": "lugar",
+          "busca": "igreja",
+          "arasaac": 3118
+        },
+        {
+          "id": "terapia",
+          "rotulo": "terapia",
+          "classe": "lugar",
+          "busca": "terapia",
+          "arasaac": 38875
+        },
+        {
+          "id": "mercado",
+          "rotulo": "mercado",
+          "classe": "lugar",
+          "busca": "supermercado",
+          "arasaac": 3389
+        },
+        {
+          "id": "casa-vovo",
+          "rotulo": "casa da vovó",
+          "classe": "lugar",
+          "busca": "avós",
+          "arasaac": 6876
+        },
+        {
+          "id": "praia",
+          "rotulo": "praia",
+          "classe": "lugar",
+          "busca": "praia",
+          "arasaac": 2826
+        }
+      ]
+    }
+  ]
+}

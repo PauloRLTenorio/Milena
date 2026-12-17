@@ -1,0 +1,540 @@
+{
+ "pranchas": [
+  {
+   "id": "inicio",
+   "nome": "Início",
+   "icone": "quero",
+   "itens": [
+    {
+     "id": "sim",
+     "rotulo": "sim",
+     "classe": "social"
+    },
+    {
+     "id": "nao",
+     "rotulo": "não",
+     "classe": "nao"
+    },
+    {
+     "id": "quero",
+     "rotulo": "quero",
+     "classe": "acao"
+    },
+    {
+     "id": "ajuda",
+     "rotulo": "ajuda",
+     "classe": "acao"
+    },
+    {
+     "id": "mais",
+     "rotulo": "mais",
+     "classe": "descreve"
+    },
+    {
+     "id": "acabou",
+     "rotulo": "acabou",
+     "classe": "social"
+    },
+    {
+     "id": "parar",
+     "rotulo": "pare",
+     "classe": "nao"
+    },
+    {
+     "id": "de-novo",
+     "rotulo": "de novo",
+     "classe": "social"
+    },
+    {
+     "id": "gosto",
+     "rotulo": "gosto",
+     "classe": "acao"
+    },
+    {
+     "id": "nao-gosto",
+     "rotulo": "não gosto",
+     "classe": "nao"
+    },
+    {
+     "id": "banheiro",
+     "rotulo": "banheiro",
+     "classe": "lugar"
+    },
+    {
+     "id": "dor",
+     "rotulo": "dor",
+     "classe": "descreve"
+    }
+   ]
+  },
+  {
+   "id": "sentir",
+   "nome": "Sentir",
+   "icone": "feliz",
+   "itens": [
+    {
+     "id": "feliz",
+     "rotulo": "feliz",
+     "classe": "descreve"
+    },
+    {
+     "id": "triste",
+     "rotulo": "triste",
+     "classe": "descreve"
+    },
+    {
+     "id": "brava",
+     "rotulo": "brava",
+     "classe": "descreve"
+    },
+    {
+     "id": "medo",
+     "rotulo": "com medo",
+     "classe": "descreve"
+    },
+    {
+     "id": "cansada",
+     "rotulo": "cansada",
+     "classe": "descreve"
+    },
+    {
+     "id": "sono",
+     "rotulo": "com sono",
+     "classe": "descreve"
+    },
+    {
+     "id": "doente",
+     "rotulo": "doente",
+     "classe": "descreve"
+    },
+    {
+     "id": "calma",
+     "rotulo": "calma",
+     "classe": "descreve"
+    },
+    {
+     "id": "calor",
+     "rotulo": "calor",
+     "classe": "descreve"
+    },
+    {
+     "id": "frio",
+     "rotulo": "frio",
+     "classe": "descreve"
+    },
+    {
+     "id": "abraco",
+     "rotulo": "abraço",
+     "classe": "social"
+    },
+    {
+     "id": "te-amo",
+     "rotulo": "te amo",
+     "classe": "social"
+    }
+   ]
+  },
+  {
+   "id": "comer",
+   "nome": "Comer",
+   "icone": "comer",
+   "itens": [
+    {
+     "id": "fome",
+     "rotulo": "fome",
+     "classe": "descreve"
+    },
+    {
+     "id": "sede",
+     "rotulo": "sede",
+     "classe": "descreve"
+    },
+    {
+     "id": "comer",
+     "rotulo": "comer",
+     "classe": "acao"
+    },
+    {
+     "id": "beber",
+     "rotulo": "beber",
+     "classe": "acao"
+    },
+    {
+     "id": "agua",
+     "rotulo": "água",
+     "classe": "coisa"
+    },
+    {
+     "id": "suco",
+     "rotulo": "suco",
+     "classe": "coisa"
+    },
+    {
+     "id": "leite",
+     "rotulo": "leite",
+     "classe": "coisa"
+    },
+    {
+     "id": "iogurte",
+     "rotulo": "iogurte",
+     "classe": "coisa"
+    },
+    {
+     "id": "banana",
+     "rotulo": "banana",
+     "classe": "coisa"
+    },
+    {
+     "id": "maca",
+     "rotulo": "maçã",
+     "classe": "coisa"
+    },
+    {
+     "id": "biscoito",
+     "rotulo": "biscoito",
+     "classe": "coisa"
+    },
+    {
+     "id": "pao",
+     "rotulo": "pão",
+     "classe": "coisa"
+    }
+   ]
+  },
+  {
+   "id": "pessoas",
+   "nome": "Pessoas",
+   "icone": "eu",
+   "itens": [
+    {
+     "id": "eu",
+     "rotulo": "eu",
+     "classe": "pessoa"
+    },
+    {
+     "id": "voce",
+     "rotulo": "você",
+     "classe": "pessoa"
+    },
+    {
+     "id": "mamae",
+     "rotulo": "mamãe",
+     "classe": "pessoa"
+    },
+    {
+     "id": "papai",
+     "rotulo": "papai",
+     "classe": "pessoa"
+    },
+    {
+     "id": "vovo-f",
+     "rotulo": "vovó",
+     "classe": "pessoa"
+    },
+    {
+     "id": "vovo-m",
+     "rotulo": "vovô",
+     "classe": "pessoa"
+    },
+    {
+     "id": "tia",
+     "rotulo": "tia",
+     "classe": "pessoa"
+    },
+    {
+     "id": "tio",
+     "rotulo": "tio",
+     "classe": "pessoa"
+    },
+    {
+     "id": "professora",
+     "rotulo": "professora",
+     "classe": "pessoa"
+    },
+    {
+     "id": "fono",
+     "rotulo": "fono",
+     "classe": "pessoa"
+    },
+    {
+     "id": "amiga",
+     "rotulo": "amiga",
+     "classe": "pessoa"
+    },
+    {
+     "id": "medico",
+     "rotulo": "médico",
+     "classe": "pessoa"
+    }
+   ]
+  },
+  {
+   "id": "brincar",
+   "nome": "Brincar",
+   "icone": "brincar",
+   "itens": [
+    {
+     "id": "brincar",
+     "rotulo": "brincar",
+     "classe": "acao"
+    },
+    {
+     "id": "musica",
+     "rotulo": "música",
+     "classe": "coisa"
+    },
+    {
+     "id": "tv",
+     "rotulo": "televisão",
+     "classe": "coisa"
+    },
+    {
+     "id": "passear",
+     "rotulo": "passear",
+     "classe": "acao"
+    },
+    {
+     "id": "bola",
+     "rotulo": "bola",
+     "classe": "coisa"
+    },
+    {
+     "id": "boneca",
+     "rotulo": "boneca",
+     "classe": "coisa"
+    },
+    {
+     "id": "parque",
+     "rotulo": "parque",
+     "classe": "lugar"
+    },
+    {
+     "id": "balanco",
+     "rotulo": "balanço",
+     "classe": "coisa"
+    },
+    {
+     "id": "pintar",
+     "rotulo": "pintar",
+     "classe": "acao"
+    },
+    {
+     "id": "livro",
+     "rotulo": "livro",
+     "classe": "coisa"
+    },
+    {
+     "id": "dancar",
+     "rotulo": "dançar",
+     "classe": "acao"
+    },
+    {
+     "id": "bolhas",
+     "rotulo": "bolhas de sabão",
+     "classe": "coisa"
+    }
+   ]
+  },
+  {
+   "id": "cuidar",
+   "nome": "Cuidar",
+   "icone": "banho",
+   "itens": [
+    {
+     "id": "banho",
+     "rotulo": "banho",
+     "classe": "acao"
+    },
+    {
+     "id": "dentes",
+     "rotulo": "escovar dentes",
+     "classe": "acao"
+    },
+    {
+     "id": "dormir",
+     "rotulo": "dormir",
+     "classe": "acao"
+    },
+    {
+     "id": "roupa",
+     "rotulo": "trocar roupa",
+     "classe": "acao"
+    },
+    {
+     "id": "dor-barriga",
+     "rotulo": "dor de barriga",
+     "classe": "descreve"
+    },
+    {
+     "id": "dor-cabeca",
+     "rotulo": "dor de cabeça",
+     "classe": "descreve"
+    },
+    {
+     "id": "dor-ouvido",
+     "rotulo": "dor de ouvido",
+     "classe": "descreve"
+    },
+    {
+     "id": "machucou",
+     "rotulo": "machucou",
+     "classe": "descreve"
+    },
+    {
+     "id": "remedio",
+     "rotulo": "remédio",
+     "classe": "coisa"
+    },
+    {
+     "id": "pentear",
+     "rotulo": "pentear",
+     "classe": "social"
+    },
+    {
+     "id": "maos",
+     "rotulo": "lavar as mãos",
+     "classe": "acao"
+    },
+    {
+     "id": "sapato",
+     "rotulo": "sapato",
+     "classe": "coisa"
+    }
+   ]
+  },
+  {
+   "id": "fazer",
+   "nome": "Fazer",
+   "icone": "ir",
+   "itens": [
+    {
+     "id": "ir",
+     "rotulo": "ir",
+     "classe": "acao"
+    },
+    {
+     "id": "ver",
+     "rotulo": "ver",
+     "classe": "acao"
+    },
+    {
+     "id": "abrir",
+     "rotulo": "abrir",
+     "classe": "acao"
+    },
+    {
+     "id": "fechar",
+     "rotulo": "fechar",
+     "classe": "acao"
+    },
+    {
+     "id": "pegar",
+     "rotulo": "pegar",
+     "classe": "acao"
+    },
+    {
+     "id": "dar",
+     "rotulo": "dar",
+     "classe": "acao"
+    },
+    {
+     "id": "colocar",
+     "rotulo": "colocar",
+     "classe": "acao"
+    },
+    {
+     "id": "fazer",
+     "rotulo": "fazer",
+     "classe": "acao"
+    },
+    {
+     "id": "esperar",
+     "rotulo": "esperar",
+     "classe": "acao"
+    },
+    {
+     "id": "sentar",
+     "rotulo": "sentar",
+     "classe": "acao"
+    },
+    {
+     "id": "ligar",
+     "rotulo": "ligar",
+     "classe": "acao"
+    },
+    {
+     "id": "desligar",
+     "rotulo": "desligar",
+     "classe": "acao"
+    }
+   ]
+  },
+  {
+   "id": "lugares",
+   "nome": "Lugares",
+   "icone": "casa",
+   "itens": [
+    {
+     "id": "casa",
+     "rotulo": "casa",
+     "classe": "lugar"
+    },
+    {
+     "id": "escola",
+     "rotulo": "escola",
+     "classe": "lugar"
+    },
+    {
+     "id": "carro",
+     "rotulo": "carro",
+     "classe": "lugar"
+    },
+    {
+     "id": "rua",
+     "rotulo": "rua",
+     "classe": "lugar"
+    },
+    {
+     "id": "quarto",
+     "rotulo": "quarto",
+     "classe": "lugar"
+    },
+    {
+     "id": "cozinha",
+     "rotulo": "cozinha",
+     "classe": "lugar"
+    },
+    {
+     "id": "sala",
+     "rotulo": "sala",
+     "classe": "lugar"
+    },
+    {
+     "id": "igreja",
+     "rotulo": "igreja",
+     "classe": "lugar"
+    },
+    {
+     "id": "terapia",
+     "rotulo": "terapia",
+     "classe": "lugar"
+    },
+    {
+     "id": "mercado",
+     "rotulo": "mercado",
+     "classe": "lugar"
+    },
+    {
+     "id": "casa-vovo",
+     "rotulo": "casa da vovó",
+     "classe": "lugar"
+    },
+    {
+     "id": "praia",
+     "rotulo": "praia",
+     "classe": "lugar"
+    }
+   ]
+  }
+ ]
+}

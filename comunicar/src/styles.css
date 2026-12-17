@@ -1,0 +1,59 @@
+/* Base para uso por criança em tablet: sem seleção, sem zoom, sem menus de toque longo. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #f4f1ea;
+  font-family: Roboto, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  -webkit-user-drag: none;
+}
+:root {
+  --fundo: #f4f1ea;
+}
+:focus-visible {
+  outline: 4px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Cores por classe de palavra (chave de Fitzgerald, como no PODD). --c borda, --t fundo ao falar */
+[data-classe='pessoa'] { --c: #e8b400; --t: #fff4c4; }
+[data-classe='acao'] { --c: #2e9e4f; --t: #e2f5e8; }
+[data-classe='descreve'] { --c: #2f6fde; --t: #e3edfd; }
+[data-classe='coisa'] { --c: #ef7d1a; --t: #ffeedc; }
+[data-classe='social'] { --c: #db4d8b; --t: #fde6f0; }
+[data-classe='nao'] { --c: #d93636; --t: #fde3e3; }
+[data-classe='lugar'] { --c: #8b5e3c; --t: #f3e9e0; }
+
+/* Cores das abas (como as orelhas coloridas do caderno PODD) */
+[data-prancha='inicio'] { --aba: #6b5bd6; }
+[data-prancha='sentir'] { --aba: #2f6fde; }
+[data-prancha='comer'] { --aba: #ef7d1a; }
+[data-prancha='pessoas'] { --aba: #d9a600; }
+[data-prancha='brincar'] { --aba: #2e9e4f; }
+[data-prancha='cuidar'] { --aba: #12a1a1; }
+[data-prancha='fazer'] { --aba: #3f7d2e; }
+[data-prancha='lugares'] { --aba: #8b5e3c; }

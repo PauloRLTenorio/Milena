@@ -51,8 +51,10 @@ def principal():
                     continue
                 it["arasaac"] = ids[0]
                 it["alternativas"] = ids[1:7]
-            src = imagem(it["arasaac"])
-            (DESTINO / f"{it['id']}.png").write_bytes(src.read_bytes())
+            from PIL import Image
+            im = Image.open(imagem(it["arasaac"])).convert("RGBA")
+            im.thumbnail((320, 320), Image.LANCZOS)
+            im.save(DESTINO / f"{it['id']}.webp", quality=88, method=6)
     VOC.write_text(json.dumps(voc, ensure_ascii=False, indent=2) + "\n")
     print("ok")
 
@@ -67,7 +69,7 @@ def folha():
         d = ImageDraw.Draw(img)
         for i, it in enumerate(pr["itens"]):
             x, y = (i % 6) * W, (i // 6) * H
-            f = DESTINO / f"{it['id']}.png"
+            f = DESTINO / f"{it['id']}.webp"
             if f.exists():
                 p = Image.open(f).convert("RGBA").resize((180, 180))
                 img.paste(p, (x + 10, y + 5), p)

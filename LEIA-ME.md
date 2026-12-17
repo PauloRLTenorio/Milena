@@ -10,7 +10,7 @@ Coisas feitas para a Milena. No ar: https://paulorltenorio.github.io/Milena/
 
 ## Mudar ou acrescentar palavras
 1. Editar `ferramentas/vocabulario.json` (cada prancha tem 12 itens; manter a ordem = manter os lugares).
-2. `cd ferramentas && python3 baixar_figuras.py && python3 baixar_figuras.py --folha` (conferir as folhas `folha-*.png`; trocar figura com `--cand <id> "termo"` e pôr o número em `arasaac`). Depois converter para webp (ver histórico) .
+2. `cd ferramentas && python3 baixar_figuras.py && python3 baixar_figuras.py --folha` (conferir as folhas `folha-*.png`; trocar figura com `--cand <id> "termo"` e pôr o número em `arasaac`).
 3. `./tts-venv/bin/python gerar_vozes.py` (grava as falas que faltam e corta silêncios).
 4. `./publicar.sh`
 
